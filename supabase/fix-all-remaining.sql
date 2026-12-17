@@ -51,4 +51,22 @@ CREATE POLICY "app_write_app_buckets"  ON storage.objects FOR INSERT TO anon, au
 CREATE POLICY "app_update_app_buckets" ON storage.objects FOR UPDATE TO anon, authenticated USING (bucket_id IN ('listings','jobs')) WITH CHECK (bucket_id IN ('listings','jobs'));
 CREATE POLICY "app_delete_app_buckets" ON storage.objects FOR DELETE TO anon, authenticated USING (bucket_id IN ('listings','jobs'));
 
+-- [6] 사이트 설정 표 — 관리자 화면에서 바꾸는 값(텔레그램 버튼 링크 등) ----
+CREATE TABLE IF NOT EXISTS site_settings (
+  key        TEXT PRIMARY KEY,
+  value      TEXT NOT NULL DEFAULT '',
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE site_settings DISABLE ROW LEVEL SECURITY;
+-- 기본 링크 값(이미 있으면 건드리지 않음)
+INSERT INTO site_settings (key, value) VALUES
+  ('telegram_inquiry_url',   'https://t.me/korea24s'),
+  ('telegram_crackdown_url', 'https://t.me/LOUNGE_PC24')
+ON CONFLICT (key) DO NOTHING;
+
+-- [7] 공개 키(anon)·로그인 키(authenticated) 접근 권한 보장(보험용) --------
+--     기본 권한으로 이미 열려 있어도 중복 실행에 안전합니다.
+GRANT SELECT, INSERT, UPDATE, DELETE ON favorites     TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON site_settings TO anon, authenticated;
+
 -- 끝. "Success. No rows returned" 이 나오면 정상입니다.

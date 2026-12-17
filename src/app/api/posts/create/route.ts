@@ -23,13 +23,14 @@ export async function POST(request: Request) {
     const postStatus = data.status === 'draft' ? 'draft' : 'active';
     const categoryValue = isCommunityCategory(category) ? category : 'free';
 
+    // imageUrls는 posts 테이블 컬럼이 아니라 본문에 삽입하는 값이므로 미리 분리한다
+    const { imageUrls: _imageUrls, ...restData } = data;
     const sanitized = sanitizePostBeforeSave({
-      ...data,
+      ...restData,
       category: categoryValue,
       content: appendImagesToContent(data.content || '', data.imageUrls || []),
     });
-    // imageUrls는 posts 테이블 컬럼이 아니라 본문에 삽입하는 임시 값이므로 insert에서 제외
-    const { _seoApplied, _seoChanges, imageUrls: _imageUrls, ...postData } = sanitized;
+    const { _seoApplied, _seoChanges, ...postData } = sanitized;
 
     const supabase = createServiceRoleClient();
     const finalData = {

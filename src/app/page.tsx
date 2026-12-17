@@ -14,6 +14,7 @@ import { getListingPublicPath } from '@/lib/listing-url';
 
 import { buildHomeSeoMetadata } from '@/lib/seo-metadata';
 import { getActiveListingCount } from '@/lib/listing-queries';
+import { getSiteSettings } from '@/lib/site-settings';
 
 export const revalidate = 3600;
 
@@ -79,6 +80,7 @@ export default async function HomePage() {
     { data: latestJobs },
     { data: latestPosts },
     regionCounts,
+    settings,
   ] = await Promise.all([
     supabase
       .from('banners')
@@ -116,6 +118,7 @@ export default async function HomePage() {
       .order('created_at', { ascending: false })
       .limit(6),
     getCachedRegionCounts(),
+    getSiteSettings(),
   ]);
 
   const baseUsers = 2859;
@@ -205,7 +208,7 @@ export default async function HomePage() {
 
           <div className="mt-4 flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
             <a
-              href="https://t.me/korea24s"
+              href={settings.telegram_inquiry_url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block border-2 border-gold rounded-xl px-6 py-3 text-gold-dark dark:text-gold hover:bg-gold hover:text-bg-primary font-semibold transition duration-300 text-center"
@@ -214,7 +217,7 @@ export default async function HomePage() {
               텔레그램 문의
             </a>
             <a
-              href="https://t.me/LOUNGE_PC24"
+              href={settings.telegram_crackdown_url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block border-2 border-red-600 rounded-xl px-6 py-3 text-red-700 dark:text-red-400 hover:bg-red-600 hover:text-white font-semibold transition duration-300 text-center"
