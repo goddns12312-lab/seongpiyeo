@@ -28,7 +28,8 @@ export async function POST(request: Request) {
       category: categoryValue,
       content: appendImagesToContent(data.content || '', data.imageUrls || []),
     });
-    const { _seoApplied, _seoChanges, ...postData } = sanitized;
+    // imageUrls는 posts 테이블 컬럼이 아니라 본문에 삽입하는 임시 값이므로 insert에서 제외
+    const { _seoApplied, _seoChanges, imageUrls: _imageUrls, ...postData } = sanitized;
 
     const supabase = createServiceRoleClient();
     const finalData = {

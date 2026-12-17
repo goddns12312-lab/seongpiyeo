@@ -169,6 +169,11 @@ export function Header() {
               <div className="w-36 h-8 bg-bg-tertiary rounded-lg animate-pulse" aria-hidden="true" />
             ) : user ? (
               <>
+                {user.role === 'admin' && (
+                  <Button variant="primary" size="xs" href="/admin" className="lg:px-4 whitespace-nowrap">
+                    관리자
+                  </Button>
+                )}
                 <Button variant="secondary" size="xs" href="/mypage" className="lg:px-4 whitespace-nowrap">
                   마이페이지
                 </Button>
@@ -261,6 +266,11 @@ export function Header() {
                 <div className="w-full h-20 bg-bg-tertiary rounded-lg animate-pulse" aria-hidden="true" />
               ) : user ? (
                 <>
+                  {user.role === 'admin' && (
+                    <Button variant="primary" size="sm" href="/admin" className="w-full">
+                      관리자 페이지
+                    </Button>
+                  )}
                   <Button variant="secondary" size="sm" href="/mypage" className="w-full">
                     마이페이지
                   </Button>

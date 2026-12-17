@@ -214,7 +214,7 @@ export default async function HomePage() {
               텔레그램 문의
             </a>
             <a
-              href="https://t.me/pc365_112"
+              href="https://t.me/LOUNGE_PC24"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block border-2 border-red-600 rounded-xl px-6 py-3 text-red-700 dark:text-red-400 hover:bg-red-600 hover:text-white font-semibold transition duration-300 text-center"
